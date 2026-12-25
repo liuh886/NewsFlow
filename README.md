@@ -1,5 +1,7 @@
 # Newsflow
 
+> **PROJECT FROZEN (2026-12-26):** Development and automated workflows are paused cleanly and reversibly. All GitHub Actions workflows are disabled server-side and `schedule:` triggers are commented out on `main`. No code, data, Supabase tables, or GitHub Pages site were deleted. See [`FREEZE.md`](./FREEZE.md) for scope, shared-Supabase notes, and exact unfreeze commands.
+
 Newsflow is a GitHub-native publication engine with a private editorial workflow behind a premium Reader experience.
 
 > **Machines collect. Editors advise. The Editor-in-Chief decides. Readers see only adopted publication content.**

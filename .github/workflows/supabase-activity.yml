@@ -1,10 +1,11 @@
 name: Supabase activity heartbeat
 
 on:
-  schedule:
-    # Daily at 11:17 Asia/Shanghai (03:17 UTC). A daily margin is safer than
-    # relying on a single request near Supabase's seven-day inactivity window.
-    - cron: '17 3 * * *'
+  # Frozen 2026-12-26 (see FREEZE.md). Uncomment to restore daily keepalive.
+  # schedule:
+  #   # Daily at 11:17 Asia/Shanghai (03:17 UTC). A daily margin is safer than
+  #   # relying on a single request near Supabase's seven-day inactivity window.
+  #   - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
