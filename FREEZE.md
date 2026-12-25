@@ -6,9 +6,8 @@
 
 ## Scope
 
-1. **GitHub Actions disabled server-side:** All 16 workflow entries on GitHub are non-active:
-   - 14 previously `active` workflows were set to `disabled_manually`.
-   - 2 scheduled workflows (`publication-sync.yml` and `supabase-activity.yml`) were already `disabled_inactivity` (GitHub returns HTTP 403 when calling `disable` on an already-inactive workflow).
+1. **GitHub Actions disabled server-side:** All 16 workflow entries on GitHub are set to `disabled_manually` (none `active` and none left in `disabled_inactivity`).
+   - `publication-sync.yml` and `supabase-activity.yml` had previously been `disabled_inactivity`; after the initial freeze commit (`2ad2cc19`) on `main` briefly auto-reactivated them, both were explicitly disabled to `disabled_manually` (the transient push-triggered `Sync publication state` run `51816843320` failed in 14s without pushing any changes).
 2. **Scheduled triggers commented out on `main`:** The `schedule:` blocks in `.github/workflows/publication-sync.yml` and `.github/workflows/supabase-activity.yml` are commented out while preserving `workflow_dispatch:`, preventing unintended cron execution if a workflow is re-enabled prematurely.
    - Stops `publication-sync.yml` scheduled runs (`cron: '17,47 * * * *'` twice-hourly + `cron: '0 16 * * *'` daily midnight check; ~1,440–1,470 runs/month).
    - Stops `supabase-activity.yml` daily keepalive (`cron: '17 3 * * *'`; ~30 runs/month).
@@ -27,8 +26,8 @@ Project ref **`blgwlycfcwvsupmqyqwn`** is shared with 6 other active apps. Pausi
 
 | Workflow ID | File | Name | State at freeze |
 | --- | --- | --- | --- |
-| `330060332` | `.github/workflows/publication-sync.yml` | Sync publication state | `disabled_inactivity` (+ `schedule:` commented out) |
-| `327954000` | `.github/workflows/supabase-activity.yml` | Supabase activity heartbeat | `disabled_inactivity` (+ `schedule:` commented out) |
+| `330060332` | `.github/workflows/publication-sync.yml` | Sync publication state | `disabled_manually` (+ `schedule:` commented out) |
+| `327954000` | `.github/workflows/supabase-activity.yml` | Supabase activity heartbeat | `disabled_manually` (+ `schedule:` commented out) |
 | `326106374` | `.github/workflows/pages.yml` | NewsFlow Frontend | `disabled_manually` |
 | `326046178` | `.github/workflows/ci.yml` | NewsFlow Repository Contract | `disabled_manually` |
 | `326187313` | `.github/workflows/ci-governance.yml` | CI Governance | `disabled_manually` |
